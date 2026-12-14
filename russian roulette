@@ -1,0 +1,49 @@
+import sys
+from random import randint
+
+print('Welcome to Russian Roulette')
+
+def game():
+    rounds = int(input('How many rounds? '))
+    bet = int(input('How much are you betting? $'))
+    count = 1
+    print()
+
+    for i in range(rounds):
+        bullet = int(randint(1,100 ))
+        print('Round: ', count)
+        if bullet % 4 == 0:
+            print('Bullet')
+            print('Dead')
+            print('Code Wins $',bet)
+            print('Oh no, you have died. Returning to start')
+            
+            sys.exit()
+        elif rounds == 1:
+            print('What are you doing?')
+            print('Suicide')
+            print('Code Wins By Fofeit')
+            
+        else:
+            print('Blank')
+            print('Survive')
+            print('Player Wins')
+            bet = bet * 2
+            print('Players bet is doubled to $',bet)
+        count = count + 1
+        print()
+    print('Player won $',bet)
+    print()
+game()
+#print('Player won $',bet)
+while True:
+    
+    again = input('Do You wish to play again? ')
+    if again == 'yes':
+        print('Very Well')
+        print()
+        game()
+
+    else:
+        sys.exit() 
+
